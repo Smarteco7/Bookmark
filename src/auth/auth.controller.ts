@@ -5,10 +5,12 @@ import { AuthService } from './auth.service';
 export class AuthController {
   constructor(private authService: AuthService) {}
   @Post('signup')
-  signUp() {
-    return 'I am signed up';
+  signup() {
+    return this.authService.signup();
   }
 
   @Post('signin')
-  signIn() {}
+  signin() {
+    return this.authService.signin();
+  }
 }
