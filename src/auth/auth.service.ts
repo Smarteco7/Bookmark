@@ -1,12 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaModuleTsService } from 'src/prisma/prisma.service';
+import { AuthDto } from './dto';
 
-@Injectable({})
+@Injectable()
 export class AuthService {
   constructor(private prisma: PrismaModuleTsService) {}
-  signup() {
+  signup(dto: AuthDto) {
     return {
       msg: 'I am signed up',
+      data: dto,
     };
   }
 
